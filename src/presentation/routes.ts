@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { AuthRoutes } from './auth/routes';
 import { CategoryRoutes } from './category/routes';
 import { ProductRoutes } from './products/routes';
+import { FilesUpLoadRoutes } from './file-upload/route';
 
 
 
@@ -21,7 +22,7 @@ export class AppRoutes {
     router.use('/api/products',ProductRoutes.routes)
 
 
-
+    router.use('/api/upload',FilesUpLoadRoutes.routes)
 
 
     return router;

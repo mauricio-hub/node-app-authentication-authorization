@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { AuthMiddleware } from '../middlewares/auth.middlewares';
 import { FileUploadController } from './controller';
 import { FileUploadService } from '../services/file-upload.service';
+import { FileUploadMiddleware } from '../middlewares/file-upload.middleware';
 
 
 export class FilesUpLoadRoutes {
@@ -15,7 +16,7 @@ export class FilesUpLoadRoutes {
       new FileUploadService
     );
     
-    
+    router.use(FileUploadMiddleware.containFiles)
     // Definir las rutas
      router.post('/single/:type',controller.uploadFile);
 

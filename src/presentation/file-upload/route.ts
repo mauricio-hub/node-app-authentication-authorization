@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { AuthMiddleware } from '../middlewares/auth.middlewares';
 import { FileUploadController } from './controller';
+import { FileUploadService } from '../services/file-upload.service';
 
 
 export class FilesUpLoadRoutes {
@@ -10,7 +11,9 @@ export class FilesUpLoadRoutes {
 
     const router = Router();
 
-    const controller = new FileUploadController();
+    const controller = new FileUploadController(
+      new FileUploadService
+    );
     
     
     // Definir las rutas

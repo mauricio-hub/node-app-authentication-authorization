@@ -2,11 +2,14 @@ import { Request, Response } from "express";
 import { CreateCategoryDto, CustomError } from "../../domain";
 import { CategoryService } from "../services/category.service";
 import { PaginationDto } from "../../domain/dtos/shared/pagination.dto";
+import { FileUploadService } from "../services/file-upload.service";
+import { error } from "console";
+import fileUpload, { UploadedFile } from "express-fileupload";
 
 export class FileUploadController {
 
     constructor(
-       // private readonly categoryService: CategoryService,
+        private readonly fileUploadService: FileUploadService,
     ) { }
 
     private handleError = (error: unknown, res: Response) => {
@@ -24,8 +27,21 @@ export class FileUploadController {
 
 
     uploadFile = async (req: Request, res: Response) => {
-        console.log({files:req.files})
-       res.json('upload file')
+        const files = req.files
+
+        if (!req.files || Object.keys(req.files).length === 0) {
+            return res.status(400).json({ error: 'No files were selected' })
+        }
+
+        const file = req.files.file as fileUpload.UploadedFile;
+
+        this.fileUploadService.uploadSingle(file)
+        .then(uploaded => res.json(uploaded))
+        .catch((error) => {
+            this.handleError(error, res);
+        });
+        
+
     }
 
 

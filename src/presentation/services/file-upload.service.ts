@@ -10,7 +10,7 @@ export class FileUploadService {
     //confirma si el folder path existe
     private checkFolder(folderPath: string) {
         if (!fs.existsSync(folderPath)) {
-            fs.mkdirSync(folderPath)
+            fs.mkdirSync(folderPath, { recursive: true })
         }
     }
 
@@ -47,11 +47,15 @@ export class FileUploadService {
 
     }
 
-    uploadMultiple(
-        file: any[],
+    async uploadMultiple(
+        files: UploadedFile[],
         folder: string = "uploads",
         validationExtention: string[] = ['png', 'jpg', 'jpeg', 'gif']
     ) {
+        const fileNames = await Promise.all(
+            files.map(file => this.uploadSingle(file, folder, validationExtention))
+        )
 
+        return fileNames;
     }
 }

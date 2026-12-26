@@ -27,19 +27,10 @@ export class FileUploadController {
 
 
     uploadFile = async (req: Request, res: Response) => {
-
+          
         const type = req.params.type;
-
-        const validTypes = ['users', 'categories', 'products'];
-
-        if (!validTypes.includes(type)) {
-            return res.status(400).json({
-                error: `Invalid type. Valid types are: ${validTypes.join(', ')}`
-            });
-        }
-        
-     
-        const file = req.body.files.at(0) as UploadedFile;
+  
+        const file = res.locals.files[0] as UploadedFile;
 
         this.fileUploadService.uploadSingle(file,`uploads/${type}`)
         .then(uploaded => res.json(uploaded))
@@ -53,8 +44,21 @@ export class FileUploadController {
 
 
     uploadMultipleFiles = async (req: Request, res: Response) => {
+        
+        const type = req.params.type;
+       
 
-        res.json('upload multiple files')
+       
+     
+        const files = res.locals.files as UploadedFile[];
+
+        this.fileUploadService.uploadMultiple(files,`uploads/${type}`)
+        .then(uploaded => res.json(uploaded))
+        .catch((error) => {
+            console.log('error multiple',error)
+            this.handleError(error, res);
+        });
+        
     };
 
 }

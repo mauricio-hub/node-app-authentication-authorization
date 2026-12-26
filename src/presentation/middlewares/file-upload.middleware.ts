@@ -5,16 +5,12 @@ export class FileUploadMiddleware {
     static containFiles(req: Request, res: Response, next: NextFunction) {
             
         
-        if (!req.files || Object.keys(req.files).length === 0) {
+        const file = req.files?.file;
+        if (!file || (Array.isArray(file) && file.length === 0)) {
             return res.status(400).json({ error: 'No files were selected' })
         }
 
-        if(!Array.isArray(req.files.file)){
-           req.files.file = [req.files.file]
-        }
-        else{
-            req.files.file = req.files.file
-        }
+        res.locals.files = Array.isArray(file) ? file : [file];
         next();
     }
 }

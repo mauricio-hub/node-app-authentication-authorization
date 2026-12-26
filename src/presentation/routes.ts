@@ -3,6 +3,7 @@ import { AuthRoutes } from './auth/routes';
 import { CategoryRoutes } from './category/routes';
 import { ProductRoutes } from './products/routes';
 import { FilesUpLoadRoutes } from './file-upload/route';
+import { ImageRoutes } from './images/router';
 
 
 
@@ -23,6 +24,7 @@ export class AppRoutes {
 
 
     router.use('/api/upload',FilesUpLoadRoutes.routes)
+    router.use('/api/images',ImageRoutes.routes)
 
 
     return router;
